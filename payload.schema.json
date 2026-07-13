@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "payload.schema.json",
+  "title": "AuthorizationPayload",
+  "description": "Off-chain mirror of the Authorization struct hashed by SignatureVerifier.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["signer", "payloadHash", "nonce", "deadline"],
+  "properties": {
+    "signer": {
+      "type": "string",
+      "pattern": "^0x[0-9a-fA-F]{40}$"
+    },
+    "payloadHash": {
+      "type": "string",
+      "pattern": "^0x[0-9a-fA-F]{64}$"
+    },
+    "nonce": {
+      "type": "string",
+      "pattern": "^[0-9]{1,20}$"
+    },
+    "deadline": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "note": {
+      "type": "string",
+      "maxLength": 140
+    }
+  }
+}
