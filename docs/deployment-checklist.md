@@ -29,3 +29,11 @@ solc --bin --abi src/SignatureVerifier.sol
 Nonces are scoped to `(signer, nonce)`, so two signers may use the same numeric
 nonce. Cross-chain replay is blocked by the chain id inside the separator, and
 cross-contract replay by the `verifyingContract` field.
+
+## Rollback
+
+1. Call `setAnchor` from the current anchor and point it at the fallback key.
+2. Leave the deployment address in place; burned nonces stay burned, so an
+   authorisation accepted by the old key cannot be replayed against the new one.
+3. Rebuild pending authorisations against the fallback domain and re-sign them.
+4. Update the indexer start block only if a fresh deployment is used instead.
